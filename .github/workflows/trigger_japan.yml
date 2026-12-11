@@ -1,0 +1,23 @@
+name: Trigger Japan Workflow
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [trigger_japan]
+
+permissions:
+  contents: read
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Byzan Japan Workflow
+        env:
+          GH_TOKEN: ${{ secrets.BYZAN_DISPATCH_TOKEN }}
+        run: |
+          gh api \
+            --method POST \
+            repos/Byzan-Systems/007TJ0048_G/actions/workflows/japan.yml/dispatches \
+            -f ref="main"
